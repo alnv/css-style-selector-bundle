@@ -1,5 +1,7 @@
 <?php
 
+use Contao\DataContainer;
+
 /*
  * This file is part of the CssStyleSelector Bundle.
  *
@@ -18,24 +20,24 @@ if (isset($GLOBALS['TL_DCA']['tl_form_field'])) {
     // Fields
     $GLOBALS['TL_DCA']['tl_form_field']['fields']['cssStyleSelector'] = array
     (
-        'label'            => &$GLOBALS['TL_LANG']['MSC']['cssStyleSelector'],
-        'exclude'          => true,
-        'inputType'        => 'select',
+        'label' => &$GLOBALS['TL_LANG']['MSC']['cssStyleSelector'],
+        'exclude' => true,
+        'inputType' => 'select',
         'options_callback' => function () {
             return \Craffft\CssStyleSelectorBundle\Models\CssStyleSelectorModel::findStyleDesignationByNotDisabledType(
                 \Craffft\CssStyleSelectorBundle\Models\CssStyleSelectorModel::TYPE_FORM_FIELD
             );
         },
-        'search'           => true,
-        'eval'             => array('chosen' => true, 'multiple' => true, 'tl_class' => 'clr'),
-        'save_callback'    => array
+        'search' => true,
+        'eval' => array('chosen' => true, 'multiple' => true, 'tl_class' => 'clr'),
+        'save_callback' => array
         (
-            function ($varValue, \DataContainer $dc) {
+            function ($varValue, DataContainer $dc) {
                 $cssStyleSelectorUtil = new Craffft\CssStyleSelectorBundle\Util\CssStyleSelectorUtil();
 
                 return $cssStyleSelectorUtil->saveCssClassCallback($varValue, $dc, 'class');
             }
         ),
-        'sql'              => "blob NULL"
+        'sql' => "blob NULL"
     );
 }

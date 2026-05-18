@@ -56,7 +56,7 @@ class CssStyleSelectorModel extends Model
         $t = self::$strTable;
         $objDatabase = Database::getInstance();
 
-        $objCssStyleSelector = $objDatabase->prepare("SELECT cssClasses FROM $t WHERE id IN(". implode(',', array_map('intval', array_unique($arrIds))) .")")->execute();
+        $objCssStyleSelector = $objDatabase->prepare("SELECT cssClasses FROM $t WHERE id IN(" . implode(',', array_map('intval', array_unique($arrIds))) . ")")->execute();
 
         return $objCssStyleSelector->fetchEach('cssClasses');
     }

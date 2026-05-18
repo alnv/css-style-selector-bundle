@@ -20,7 +20,6 @@ use Contao\ManagerPlugin\Bundle\Config\BundleConfig;
 use Contao\ManagerPlugin\Bundle\Parser\ParserInterface;
 use Contao\NewsBundle\ContaoNewsBundle;
 use Craffft\CssStyleSelectorBundle\CraffftCssStyleSelectorBundle;
-use MadeYourDay\RockSolidCustomElements\RockSolidCustomElementsBundle;
 
 class Plugin implements BundlePluginInterface
 {
@@ -31,8 +30,7 @@ class Plugin implements BundlePluginInterface
                 ->setLoadAfter([
                     ContaoCoreBundle::class, 
                     ContaoNewsBundle::class,
-                    ContaoCalendarBundle::class,
-                    RockSolidCustomElementsBundle::class
+                    ContaoCalendarBundle::class
                 ])
                 ->setReplace(['css-style-selector']),
         ];

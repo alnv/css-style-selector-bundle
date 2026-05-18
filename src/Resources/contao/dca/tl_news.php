@@ -18,20 +18,20 @@ if (isset($GLOBALS['TL_DCA']['tl_news'])) {
     // Fields
     $GLOBALS['TL_DCA']['tl_news']['fields']['cssStyleSelector'] = array
     (
-        'label'            => &$GLOBALS['TL_LANG']['MSC']['cssStyleSelector'],
-        'exclude'          => true,
-        'inputType'        => 'select',
+        'label' => &$GLOBALS['TL_LANG']['MSC']['cssStyleSelector'],
+        'exclude' => true,
+        'inputType' => 'select',
         'options_callback' => function () {
             return \Craffft\CssStyleSelectorBundle\Models\CssStyleSelectorModel::findStyleDesignationByNotDisabledType(
                 \Craffft\CssStyleSelectorBundle\Models\CssStyleSelectorModel::TYPE_NEWS
             );
         },
-        'search'           => true,
-        'eval'             => array('chosen' => true, 'multiple' => true, 'tl_class' => 'clr'),
-        'save_callback'    => array
+        'search' => true,
+        'eval' => array('chosen' => true, 'multiple' => true, 'tl_class' => 'clr'),
+        'save_callback' => array
         (
             array('Craffft\\CssStyleSelectorBundle\\Util\\CssStyleSelectorUtil', 'saveCssClassCallback')
         ),
-        'sql'              => "blob NULL"
+        'sql' => "blob NULL"
     );
 }
